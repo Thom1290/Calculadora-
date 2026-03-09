@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Retro</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: monospace;
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.calculadora{
+    background:#1e293b;
+    padding:20px;
+    border-radius:20px;
+    width:320px;
+    box-shadow:0 0 25px #00f7ff;
+}
+
+.tela{
+    width:100%;
+    height:60px;
+    background:#000;
+    color:#00ff9d;
+    font-size:28px;
+    text-align:right;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:15px;
+    box-sizing:border-box;
+}
+
+.botoes{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+button{
+    padding:18px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#334155;
+    color:white;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    background:#475569;
+}
+
+.operador{
+    background:#f59e0b;
+}
+
+.igual{
+    background:#10b981;
+    grid-column:span 2;
+}
+
+.limpar{
+    background:#ef4444;
+}
+
+@media (max-width:400px){
+
+.calculadora{
+    width:95%;
+}
+
+button{
+    padding:16px;
+    font-size:18px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="calculadora">
+
+<div id="tela" class="tela">0</div>
+
+<div class="botoes">
+
+<button onclick="limpar()" class="limpar">C</button>
+<button onclick="apagar()">⌫</button>
+<button onclick="adicionar('%')" class="operador">%</button>
+<button onclick="adicionar('/')" class="operador">÷</button>
+
+<button onclick="adicionar('7')">7</button>
+<button onclick="adicionar('8')">8</button>
+<button onclick="adicionar('9')">9</button>
+<button onclick="adicionar('*')" class="operador">×</button>
+
+<button onclick="adicionar('4')">4</button>
+<button onclick="adicionar('5')">5</button>
+<button onclick="adicionar('6')">6</button>
+<button onclick="adicionar('-')" class="operador">−</button>
+
+<button onclick="adicionar('1')">1</button>
+<button onclick="adicionar('2')">2</button>
+<button onclick="adicionar('3')">3</button>
+<button onclick="adicionar('+')" class="operador">+</button>
+
+<button onclick="adicionar('0')">0</button>
+<button onclick="adicionar('.')">.</button>
+<button onclick="calcular()" class="igual">=</button>
+
+</div>
+
+</div>
+
+<script>
+
+let tela = document.getElementById("tela")
+
+function adicionar(valor){
+
+if(tela.innerText === "0")
+tela.innerText = valor
+else
+tela.innerText += valor
+
+}
+
+function limpar(){
+tela.innerText = "0"
+}
+
+function apagar(){
+tela.innerText = tela.innerText.slice(0,-1)
+
+if(tela.innerText === "")
+tela.innerText = "0"
+}
+
+function calcular(){
+
+try{
+tela.innerText = eval(tela.innerText)
+}
+catch{
+tela.innerText = "Erro"
+}
+
+}
+
+</script>
+
+</body>
+</html>
